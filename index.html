@@ -105,11 +105,13 @@ button:active{
   border-top:3px solid var(--win-dk);border-left:3px solid var(--win-dk);
   border-right:3px solid var(--win-hi);border-bottom:3px solid var(--win-hi);
 }
+button:disabled{opacity:.55;cursor:not-allowed}
 button.pink{background:linear-gradient(90deg,#ff4da6,#ff77bc);color:#fff;text-shadow:1px 1px 0 #7a003c}
 button.cyber{background:linear-gradient(90deg,#5b3df5,#00b8d4);color:#fff;text-shadow:1px 1px 0 #1b1233}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px dotted #000;outline-offset:-4px}
+button.gold{background:linear-gradient(90deg,#ffd000,#ff9900);color:#2b1500;text-shadow:1px 1px 0 #fff7cc}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px dotted #000;outline-offset:-4px}
 
-input[type=text],input[type=password],textarea{
+input[type=text],input[type=password],textarea,select{
   font-family:'Courier New',monospace;font-weight:bold;
   padding:10px 12px;width:100%;max-width:320px;
   background:#fff;color:#000;
@@ -132,7 +134,12 @@ textarea{max-width:100%;resize:vertical}
   border:3px outset #ffd1eb;
 }
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.chip{width:46px;height:34px;background:linear-gradient(135deg,#fff3a1,#d49b27);border:2px outset #fff;margin:14px 0 10px}
+.chip{
+  width:46px;height:34px;background:linear-gradient(135deg,#fff3a1,#d49b27);
+  border:2px outset #fff;margin:14px 0 10px;cursor:pointer;position:relative;
+  transition:transform .15s ease;
+}
+.chip:active{transform:scale(.92)}
 .num{font-family:'Courier New',monospace;font-size:1.25rem;font-weight:bold;letter-spacing:.16em;text-shadow:2px 2px 0 #00000066}
 .bname{margin-top:12px;font-weight:bold;letter-spacing:.08em;font-size:1.05rem}
 .bsmall{font-size:.76rem;opacity:.92}
@@ -141,6 +148,16 @@ textarea{max-width:100%;resize:vertical}
   border:2px solid #b80028;transform:rotate(-4deg);font-size:.82rem;
   box-shadow:3px 3px 0 #00000066;
 }
+
+/* Secret VIP Confession Box */
+#secretVault{
+  display:none;margin-top:12px;padding:14px;
+  background:linear-gradient(135deg,#fff0fa,#f3e8ff);
+  border:3px double #ff3b9a;
+  box-shadow:4px 4px 0 #5b3df5;
+  animation:pop .3s ease-out;
+}
+#secretVault h3{margin:0 0 6px;color:#b8005c;font-size:1rem}
 
 /* LED Account Counters */
 .bal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
@@ -162,12 +179,18 @@ textarea{max-width:100%;resize:vertical}
   font-family:'Courier New',monospace;font-size:.76rem;font-weight:bold;
   background:#000;color:var(--yellow);border:2px inset #777;padding:3px 9px;
 }
+.live-tag.frozen{color:#00f5d4;border-color:#00f5d4}
 .dot{width:8px;height:8px;background:#ff2a55;display:inline-block;animation:blink .8s steps(2) infinite}
+.live-tag.frozen .dot{background:#00f5d4;animation:none}
 @keyframes blink{50%{opacity:0}}
 
-/* Interactive Kiss-O-Meter Boost */
+/* Interactive Kiss-O-Meter Boost & Emergency Pass */
 .boost-box{
   background:#fff4fa;border:2px dashed #ff4da6;padding:12px;margin-top:12px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.mercy-box{
+  background:#eefaff;border:2px dashed #00a8cc;padding:12px;margin-top:10px;
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
 }
 .shake{animation:shake .25s ease-in-out}
@@ -175,6 +198,23 @@ textarea{max-width:100%;resize:vertical}
   0%,100%{transform:translateX(0)}
   25%{transform:translateX(-5px) rotate(-1deg)}
   75%{transform:translateX(5px) rotate(1deg)}
+}
+
+/* Excuses Wheel Box */
+.wheel-box{
+  background:#fff9e6;border:2px inset var(--win-lo);padding:12px;margin-top:12px;
+}
+#excuseOut{
+  margin-top:8px;padding:9px 11px;background:#fff;border:2px solid #d49b27;
+  font-family:'Courier New',monospace;font-size:.86rem;display:none;
+}
+
+/* Cappuccino Order Slip */
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.cap-grid label{display:block;font-size:.8rem;font-weight:bold;margin-bottom:4px}
+#capSlip{
+  display:none;margin-top:12px;padding:14px;background:#fffdf5;
+  border:3px dashed #7a4b2a;font-family:'Courier New',monospace;font-size:.86rem;
 }
 
 input[type=range]{width:100%;accent-color:#ff3b9a;cursor:pointer}
@@ -251,7 +291,7 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
 /* Floating 90s Assistant Buddy */
 .buddy{
   position:fixed;right:12px;bottom:44px;z-index:900;
-  max-width:230px;background:#ffffcc;color:#000;
+  max-width:235px;background:#ffffcc;color:#000;
   border:2px solid #000;box-shadow:4px 4px 0 #00000088;
   padding:8px 10px;font-size:.78rem;display:none;
 }
@@ -271,6 +311,22 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
 .tray{
   font-family:'Courier New',monospace;font-size:.76rem;font-weight:bold;
   border:2px inset var(--win-lo);padding:2px 8px;background:#eee;
+}
+
+/* Retro Idle Screen Saver */
+#screensaver{
+  position:fixed;inset:0;background:rgba(10,4,26,.92);z-index:2000;
+  display:none;overflow:hidden;cursor:pointer;
+}
+#screensaver.show{display:block}
+.ss-msg{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  font-family:'Courier New',monospace;color:var(--yellow);
+  background:#000;border:2px ridge #ff6ec7;padding:6px 14px;font-size:.84rem;
+  white-space:nowrap;
+}
+.ss-floater{
+  position:absolute;font-size:2.2rem;user-select:none;pointer-events:none;
 }
 
 /* Cursor Sparkles & Falling Hearts */
@@ -339,7 +395,7 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
 <!-- Main Portal -->
 <main id="app">
 
-  <!-- VIP Card Window -->
+  <!-- VIP Card Window (with Secret 5-Tap Chip Easter Egg) -->
   <div class="win">
     <div class="tbar">
       <span class="tbar-title">&#128179; DEBTOR_CARD.BMP</span>
@@ -348,10 +404,16 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
     <div class="wbody" style="padding:10px">
       <div class="bcard" id="vipCard">
         <div class="row"><b>&#9733; KISS BANK VIP &#9733;</b><span class="stamp">OVERDUE</span></div>
-        <div class="chip"></div>
+        <div class="chip" id="cardChip" title="Tap me 5 times..."></div>
         <div class="num">4143 &nbsp;1101 &nbsp;2026 &nbsp;1218</div>
         <div class="bname" id="hisCard"></div>
         <div class="bsmall">Account open since <span id="since"></span> &middot; <span id="days"></span> days</div>
+      </div>
+
+      <!-- Secret VIP Confession Box (Unlocked by tapping chip 5 times) -->
+      <div id="secretVault">
+        <h3>&#128275; TOP SECRET VIP CONFESSION UNLOCKED!</h3>
+        <p id="secretTxt" style="margin:0;font-size:.92rem"></p>
       </div>
     </div>
   </div>
@@ -365,7 +427,7 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
     <div class="wbody">
       <div class="row">
         <p style="margin:0">Client: <b id="hisName"></b> &middot; Creditor: <b id="herName"></b></p>
-        <span class="live-tag"><span class="dot"></span>+INTEREST EVERY 10s</span>
+        <span class="live-tag" id="liveTag"><span class="dot"></span><span id="liveTxt">+INTEREST EVERY 10s</span></span>
       </div>
       <div class="bal">
         <div><b id="k">0</b><span>kisses</span></div>
@@ -381,6 +443,15 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
           <div class="fine">Tap to add spontaneous affection tax!</div>
         </div>
         <button id="boostBtn" class="pink">&#128150; +1 Kiss &amp; Hug Tax</button>
+      </div>
+
+      <!-- One-Time Mercy Token (Emergency Pass) -->
+      <div class="mercy-box">
+        <div>
+          <b>&#128737;&#65039; Debt Forgiveness Coupon</b>
+          <div class="fine" id="mercyDesc">One-time Emergency Pass: freezes interest for 15 seconds.</div>
+        </div>
+        <button id="mercyBtn" class="cyber">&#10052;&#65039; Use Emergency Pass</button>
       </div>
     </div>
   </div>
@@ -398,10 +469,10 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
     </div>
   </div>
 
-  <!-- Payment Options Window -->
+  <!-- Payment Options + Excuses Wheel Window -->
   <div class="win">
     <div class="tbar">
-      <span class="tbar-title">&#128176; Payment Terminal</span>
+      <span class="tbar-title">&#128176; Payment Terminal &amp; Excuses Wheel</span>
       <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
     </div>
     <div class="wbody">
@@ -416,6 +487,57 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
         <p id="rtxt"></p>
         <p class="fine">Receipt no. <span id="rno"></span>. Status: <b>PAID, BUT DEBT IMMEDIATELY RE-OPENED</b>.</p>
       </div>
+
+      <!-- Excuses Wheel Randomizer -->
+      <div class="wheel-box">
+        <div class="row">
+          <div>
+            <b>&#127921; Spin the Excuses Wheel</b>
+            <div class="fine">Generate an official excuse (+5 Kiss Excuse Tax!)</div>
+          </div>
+          <button id="excuseBtn" class="gold">&#127922; Spin Excuse</button>
+        </div>
+        <div id="excuseOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cappuccino Order Slip Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#9749; CAPPUCCINO_ORDER.EXE &mdash; Mandatory Barista Duty</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <p class="fine" style="margin-top:0">Configure Fadwa's official cappuccino order below:</p>
+      <div class="cap-grid">
+        <div>
+          <label for="capMilk">Milk Choice</label>
+          <select id="capMilk">
+            <option>Whole Creamy Milk</option>
+            <option>Oat Milk (Barista Edition)</option>
+            <option>Extra Silky Steamed Milk</option>
+          </select>
+        </div>
+        <div>
+          <label for="capFoam">Foam Level</label>
+          <select id="capFoam">
+            <option>Cloud-Level Extra Foam</option>
+            <option>Heart Latte Art Foam</option>
+            <option>Classic Velvet Microfoam</option>
+          </select>
+        </div>
+        <div>
+          <label for="capTemp">Temperature &amp; Love</label>
+          <select id="capTemp">
+            <option>Extra Hot + 2 Kisses</option>
+            <option>Warm &amp; Cozy + 1 Hug</option>
+            <option>Served Immediately in Person</option>
+          </select>
+        </div>
+      </div>
+      <button id="capBtn" class="pink">&#9749; Print Order Slip</button>
+      <div id="capSlip"></div>
     </div>
   </div>
 
@@ -517,6 +639,11 @@ details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
   </div>
 </div>
 
+<!-- Retro Idle Screen Saver -->
+<div id="screensaver" title="Move mouse or tap to wake">
+  <div class="ss-msg">&#128164; KISSBANK98 SCREENSAVER &mdash; Interest is STILL running! Move or tap to wake.</div>
+</div>
+
 <!-- Floating 90s Desktop Buddy -->
 <div class="buddy" id="buddy">
   <div class="buddy-head"><span>&#128126; KISS-BOT 98</span><span class="buddy-x" id="buddyX">x</span></div>
@@ -541,6 +668,7 @@ const CFG = {
   perDay: { kisses: 3, hugs: 1.5, cuddles: 0.5 },
   /* How much each counter goes up every 10 seconds */
   per10Sec: { kisses: 3, hugs: 2, cuddles: 1 },
+  secretNote: "Even with all the jokes and interest rates, every single day since January 11, 2026 has been my favorite. Counting down the seconds until December 18, Hakeemii! \uD83D\uDC96",
   terms: "By entering this portal the client agrees that his debt can never be fully paid, only increased with love. The Bank may collect kisses at any time, in any country. Distance does not cancel debt. Marriage does not cancel debt either. Extra fees apply for working too late, skipping cappuccino, and slow replies."
 };
 /* ====================== */
@@ -551,6 +679,7 @@ const daysSince = () => Math.max(1, Math.floor((Date.now() - start) / dayMs));
 
 let curK = 0, curH = 0, curC = 0;
 let growTimer = null;
+let frozen = false;
 let sfxOn = true;
 
 /* 90s Chiptune Sound Synthesizer */
@@ -574,6 +703,7 @@ function beep(freq = 520, dur = 0.09, type = 'square', slide = 0) {
 const sfxClick = () => beep(660, 0.06, 'square', 880);
 const sfxCoin  = () => { beep(987, 0.07, 'square'); setTimeout(() => beep(1318, 0.14, 'square'), 65); };
 const sfxError = () => { beep(200, 0.14, 'sawtooth', 140); };
+const sfxSiren = () => { beep(780, 0.18, 'sawtooth', 420); setTimeout(() => beep(780, 0.18, 'sawtooth', 420), 200); };
 const sfxWin   = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.12, 'square'), i * 80));
 
 $('sndToggle').onclick = () => {
@@ -620,7 +750,7 @@ function sayBuddy(text) {
 $('buddyX').onclick = () => $('buddy').classList.remove('show');
 $('startBtn').onclick = () => {
   sfxClick();
-  sayBuddy("System Status: Hakeemii's debt is 100% unavoidable.");
+  sayBuddy("Psst... try tapping the gold chip on your VIP card 5 times!");
 };
 
 function hearts(n) {
@@ -720,6 +850,7 @@ function init() {
   $('herName').textContent = CFG.herName;
   $('since').textContent = start.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
   $('terms').textContent = CFG.terms;
+  $('secretTxt').textContent = CFG.secretNote;
   $('nextTxt').textContent = next.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   const d = daysSince(), p = CFG.perDay;
   $('days').textContent = d;
@@ -732,6 +863,7 @@ function init() {
 
   if (growTimer) clearInterval(growTimer);
   growTimer = setInterval(() => {
+    if (frozen) return;
     curK += CFG.per10Sec.kisses;
     curH += CFG.per10Sec.hugs;
     curC += CFG.per10Sec.cuddles;
@@ -742,8 +874,24 @@ function init() {
   }, 10000);
 
   renderComments();
+  startIdleWatcher();
   tick(); setInterval(tick, 1000);
 }
+
+/* Secret Easter Egg: Tap Gold Chip 5 Times */
+let chipTaps = 0;
+$('cardChip').onclick = () => {
+  chipTaps++;
+  sfxClick();
+  if (chipTaps === 5) {
+    sfxWin();
+    $('secretVault').style.display = 'block';
+    hearts(30);
+    sayBuddy("Secret VIP Confession unlocked!");
+  } else if (chipTaps < 5) {
+    sayBuddy(`Chip security check: ${5 - chipTaps} more tap(s)...`);
+  }
+};
 
 /* Spontaneous Affection Tax Button */
 $('boostBtn').onclick = () => {
@@ -755,6 +903,82 @@ $('boostBtn').onclick = () => {
   w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
   hearts(8);
   sayBuddy("Cha-ching! +1 kiss & +1 hug added to your tab.");
+};
+
+/* One-Time Mercy Token (Emergency Pass) */
+let mercyUsed = false;
+$('mercyBtn').onclick = () => {
+  if (mercyUsed) return;
+  mercyUsed = true;
+  frozen = true;
+  sfxSiren();
+  $('mercyBtn').disabled = true;
+  $('mercyBtn').textContent = 'Pass Used';
+  $('liveTag').classList.add('frozen');
+  let secLeft = 15;
+  $('liveTxt').textContent = `FROZEN (${secLeft}s)`;
+  $('mercyDesc').textContent = 'Emergency Pass active! Interest paused for 15 seconds...';
+  sayBuddy("SIREN! Interest frozen for 15 seconds. Enjoy the brief mercy!");
+
+  const fInt = setInterval(() => {
+    secLeft--;
+    if (secLeft > 0) {
+      $('liveTxt').textContent = `FROZEN (${secLeft}s)`;
+    } else {
+      clearInterval(fInt);
+      frozen = false;
+      $('liveTag').classList.remove('frozen');
+      $('liveTxt').textContent = '+INTEREST EVERY 10s';
+      $('mercyDesc').textContent = 'Emergency Pass expired. Interest is back on!';
+      sfxCoin();
+      sayBuddy("Time's up! Interest is climbing again.");
+    }
+  }, 1000);
+};
+
+/* Excuses Wheel Randomizer */
+const EXCUSES = [
+  "My Wi-Fi in D\u00fcsseldorf dropped right as I tried to send kisses.",
+  "I was busy practicing my cappuccino latte art for Fadwa.",
+  "The 2,000 km distance caused a temporary kiss packet-loss error.",
+  "I accidentally worked 5 minutes late and got stuck in traffic.",
+  "My keyboard ran out of heart emojis so I had to wait for December."
+];
+let lastExcuseIdx = -1;
+$('excuseBtn').onclick = () => {
+  sfxClick();
+  let idx;
+  do { idx = Math.floor(Math.random() * EXCUSES.length); } while (idx === lastExcuseIdx);
+  lastExcuseIdx = idx;
+  curK += 5;
+  bumpNum($('k'), curK);
+  sfxCoin();
+  const out = $('excuseOut');
+  out.style.display = 'block';
+  out.innerHTML = `<b>Excuse Generated:</b> "${EXCUSES[idx]}"<br><span style="color:#c80036;font-weight:bold">&#9888;&#65039; +5 Kisses "Excuse Tax" added to your balance!</span>`;
+  sayBuddy("Excuse rejected! +5 Kisses added.");
+};
+
+/* Cappuccino Order Slip */
+$('capBtn').onclick = () => {
+  sfxError();
+  const milk = $('capMilk').value;
+  const foam = $('capFoam').value;
+  const temp = $('capTemp').value;
+  const ordNo = 'CAP-' + Math.floor(1000 + Math.random() * 9000);
+  const slip = $('capSlip');
+  slip.style.display = 'block';
+  slip.innerHTML = `
+    <b>*** BARISTA TICKET #${ordNo} ***</b><br>
+    Client Barista: <b>${CFG.hisName}</b> &rarr; VIP Guest: <b>${CFG.herName}</b><br>
+    &bull; Milk: ${milk}<br>
+    &bull; Foam: ${foam}<br>
+    &bull; Temp: ${temp}<br>
+    <div style="margin-top:8px;padding:6px;background:#ffe5ec;border:1px solid #c80036;color:#990026;font-weight:bold">
+      STATUS: ORDER REJECTED BY SERVER &mdash; MUST BE BREWED &amp; SERVED IN PERSON!
+    </div>
+  `;
+  sayBuddy("Digital cappuccino declined! Make it for real next visit.");
 };
 
 function tick() {
@@ -857,6 +1081,61 @@ $('send').onclick = () => {
   hearts(15);
   sayBuddy(`Comment saved! ${CFG.herName} will check it soon.`);
 };
+
+/* Retro Screen Saver (30s idle) */
+let idleTimer = null, ssAnim = null;
+const ssEl = $('screensaver');
+const floaters = [];
+
+function spawnScreenSaver() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  ssEl.classList.add('show');
+  if (!floaters.length) {
+    const icons = ['\u2665','\u2615','\uD83D\uDC8B','\uD83D\uDC96','\u2615','\u2728'];
+    icons.forEach(ic => {
+      const d = document.createElement('div');
+      d.className = 'ss-floater';
+      d.textContent = ic;
+      ssEl.appendChild(d);
+      floaters.push({
+        el: d,
+        x: Math.random() * (window.innerWidth - 60),
+        y: Math.random() * (window.innerHeight - 80),
+        vx: (Math.random() > .5 ? 1 : -1) * (1.8 + Math.random() * 1.5),
+        vy: (Math.random() > .5 ? 1 : -1) * (1.8 + Math.random() * 1.5)
+      });
+    });
+  }
+  function step() {
+    if (!ssEl.classList.contains('show')) return;
+    const maxX = window.innerWidth - 45, maxY = window.innerHeight - 60;
+    floaters.forEach(f => {
+      f.x += f.vx; f.y += f.vy;
+      if (f.x <= 0 || f.x >= maxX) f.vx *= -1;
+      if (f.y <= 0 || f.y >= maxY) f.vy *= -1;
+      f.el.style.transform = `translate(${f.x}px, ${f.y}px)`;
+    });
+    ssAnim = requestAnimationFrame(step);
+  }
+  cancelAnimationFrame(ssAnim);
+  ssAnim = requestAnimationFrame(step);
+}
+
+function resetIdle() {
+  if (ssEl.classList.contains('show')) {
+    ssEl.classList.remove('show');
+    cancelAnimationFrame(ssAnim);
+  }
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(spawnScreenSaver, 30000);
+}
+
+function startIdleWatcher() {
+  ['pointermove','pointerdown','keydown','scroll'].forEach(ev =>
+    document.addEventListener(ev, resetIdle, {passive: true})
+  );
+  resetIdle();
+}
 </script>
 </body>
 </html>
