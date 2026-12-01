@@ -99,7 +99,7 @@ button{
   background:var(--win);color:#000;
   border-top:3px solid var(--win-hi);border-left:3px solid var(--win-hi);
   border-right:3px solid var(--win-dk);border-bottom:3px solid var(--win-dk);
-  padding:8px 15px;margin:4px 5px 4px 0;
+  padding:8px 14px;margin:4px 5px 4px 0;
 }
 button:active{
   border-top:3px solid var(--win-dk);border-left:3px solid var(--win-dk);
@@ -137,3 +137,726 @@ textarea{max-width:100%;resize:vertical}
 .bname{margin-top:12px;font-weight:bold;letter-spacing:.08em;font-size:1.05rem}
 .bsmall{font-size:.76rem;opacity:.92}
 .stamp{
+  background:var(--yellow);color:#b80028;padding:3px 10px;font-weight:900;
+  border:2px solid #b80028;transform:rotate(-4deg);font-size:.82rem;
+  box-shadow:3px 3px 0 #00000066;
+}
+
+/* LED Account Counters */
+.bal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.bal div{
+  background:#120924;border:3px inset #999;padding:12px 6px;text-align:center;
+}
+.bal b{
+  display:block;font-family:'Courier New',monospace;font-size:1.85rem;
+  color:var(--lime);text-shadow:0 0 8px rgba(57,255,20,.65);
+  transition:transform .2s ease,color .2s ease;
+}
+.bal div:nth-child(1) b{color:#ff6ec7;text-shadow:0 0 8px rgba(255,110,199,.7)}
+.bal div:nth-child(3) b{color:#00f5d4;text-shadow:0 0 8px rgba(0,245,212,.7)}
+.bal b.bump{transform:scale(1.22);color:var(--yellow) !important}
+.bal span{font-size:.78rem;color:#ddd;text-transform:uppercase;letter-spacing:.08em}
+
+.live-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Courier New',monospace;font-size:.76rem;font-weight:bold;
+  background:#000;color:var(--yellow);border:2px inset #777;padding:3px 9px;
+}
+.dot{width:8px;height:8px;background:#ff2a55;display:inline-block;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Interactive Kiss-O-Meter Boost */
+.boost-box{
+  background:#fff4fa;border:2px dashed #ff4da6;padding:12px;margin-top:12px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.shake{animation:shake .25s ease-in-out}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px) rotate(-1deg)}
+  75%{transform:translateX(5px) rotate(1deg)}
+}
+
+input[type=range]{width:100%;accent-color:#ff3b9a;cursor:pointer}
+#msg{display:none;border:2px solid #c80036;background:#ffe5ec;color:#7a001e;font-weight:bold;padding:10px;margin-top:10px}
+#cd{
+  font-family:'Courier New',monospace;font-size:1.45rem;font-weight:bold;
+  background:#000;color:#00f5d4;padding:8px 12px;border:3px inset #888;display:inline-block;margin:4px 0 0;
+}
+#receipt{
+  display:none;border:3px double #008060;background:#eafff8;padding:14px;margin-top:12px;text-align:center;
+  font-family:'Courier New',monospace;
+}
+
+.item{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:2px groove #fff}
+.item:last-child{border:0}
+.ic{width:38px;height:38px;background:#fff;border:2px outset #fff;display:grid;place-items:center;font-size:1.15rem}
+.item small{display:block;color:var(--muted)}
+.pill{font-family:'Courier New',monospace;font-size:.75rem;font-weight:bold;padding:3px 9px;background:#ffd6e5;color:#a80038;border:2px inset #fff}
+.pill.now{background:#ccfff2;color:#00664d}
+
+/* Retro Chat Box */
+#chat{
+  background:#fff;border:3px inset var(--win-lo);padding:10px;max-height:240px;overflow-y:auto;margin-bottom:8px;
+}
+#chat p{margin:5px 0;padding:7px 11px;background:#efeaff;border:1px solid #c7b8ff;font-size:.88rem;max-width:88%}
+#chat p.me{background:#ffe3f1;border-color:#ff99cc;margin-left:auto;text-align:right}
+
+/* Saved Comments Feed */
+.saved-box{margin-top:14px;border-top:2px groove #fff;padding-top:12px}
+.saved-item{
+  background:#fff;border:2px inset var(--win-lo);padding:9px 11px;margin-bottom:8px;
+  font-size:.88rem;
+}
+.saved-meta{
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-family:'Courier New',monospace;font-size:.75rem;color:var(--muted);margin-bottom:4px;
+}
+.saved-status{
+  display:inline-block;margin-top:6px;font-family:'Courier New',monospace;font-size:.74rem;
+  font-weight:bold;background:#fff0f8;color:#b8005c;border:1px solid #ff77bc;padding:2px 7px;
+}
+
+details summary{cursor:pointer;color:#5b3df5;font-weight:bold}
+
+/* Cute 90s Dialog Pop-up */
+#readyModal{
+  position:fixed;inset:0;background:rgba(20,8,46,.72);
+  display:none;place-items:center;padding:16px;z-index:999;
+}
+#readyModal.show{display:grid}
+.mcard{
+  position:relative;overflow:hidden;width:100%;max-width:380px;min-height:285px;
+  background:var(--win);
+  border-top:3px solid var(--win-hi);border-left:3px solid var(--win-hi);
+  border-right:3px solid var(--win-dk);border-bottom:3px solid var(--win-dk);
+  box-shadow:8px 8px 0 #000;
+  display:flex;flex-direction:column;
+}
+.mbody{
+  flex:1;padding:22px 18px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+}
+.m-emoji{font-size:2.6rem;line-height:1;margin-bottom:8px}
+.mbody h3{margin:0 0 8px;font-size:1.15rem}
+.mbody p{margin:0 0 16px;font-size:.86rem;color:var(--muted)}
+.m-btns{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#yesBtn{transition:all .24s cubic-bezier(.34,1.56,.64,1);z-index:2}
+#yesBtn.full{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;
+  font-size:1.55rem;display:grid;place-items:center;
+}
+
+/* Floating 90s Assistant Buddy */
+.buddy{
+  position:fixed;right:12px;bottom:44px;z-index:900;
+  max-width:230px;background:#ffffcc;color:#000;
+  border:2px solid #000;box-shadow:4px 4px 0 #00000088;
+  padding:8px 10px;font-size:.78rem;display:none;
+}
+.buddy.show{display:block;animation:pop .2s ease-out}
+.buddy-head{display:flex;justify-content:space-between;font-weight:bold;border-bottom:1px solid #999;padding-bottom:3px;margin-bottom:4px}
+.buddy-x{cursor:pointer;padding:0 4px;background:#eee;border:1px solid #000}
+
+/* Win98 Bottom Taskbar */
+.taskbar{
+  position:fixed;left:0;right:0;bottom:0;height:34px;z-index:950;
+  background:var(--win);border-top:3px solid var(--win-hi);
+  display:flex;align-items:center;justify-content:space-between;padding:2px 8px;gap:8px;
+}
+.start-btn{
+  padding:2px 10px;margin:0;font-size:.82rem;display:flex;align-items:center;gap:5px;
+}
+.tray{
+  font-family:'Courier New',monospace;font-size:.76rem;font-weight:bold;
+  border:2px inset var(--win-lo);padding:2px 8px;background:#eee;
+}
+
+/* Cursor Sparkles & Falling Hearts */
+.spark{
+  position:fixed;pointer-events:none;font-size:.95rem;z-index:1000;
+  animation:sparkFade .75s ease-out forwards;
+}
+@keyframes sparkFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-140%) scale(.4)}
+}
+.pet{position:fixed;top:-30px;font-size:1.5rem;pointer-events:none;z-index:1000;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 90s Scrolling Marquee -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    &#9733; WELCOME TO BANK OF KISSES &amp; HUGS 98 &#9733; LIVE INTEREST COMPOUNDS EVERY 10 SECONDS &#9733; EXTRA FEES FOR WORKING TOO LATE &amp; NO CAPPUCCINO &#9733; TRIPOLI &harr; D&Uuml;SSELDORF EXPRESS &#9733;
+  </div>
+</div>
+
+<!-- Header Window -->
+<div class="win">
+  <div class="tbar">
+    <span class="tbar-title">&#128190; KISSBANK98.EXE &mdash; Affection Division</span>
+    <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+  </div>
+  <div class="wbody">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="logo">&#9829;</div>
+        <div>
+          <h1>Bank of Kisses &amp; Hugs</h1>
+          <p>Long-Distance Affection Division &middot; Tripoli Branch</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge90" id="hits">VISITOR #0001</span>
+        <button id="sndToggle" style="font-size:.76rem;padding:4px 10px;margin:0">&#128266; 90s SFX: ON</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Window -->
+<section id="login" class="win">
+  <div class="tbar">
+    <span class="tbar-title">&#128274; Secure Client Login</span>
+    <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+  </div>
+  <div class="wbody">
+    <p class="fine"><b>ACCESS RESTRICTED:</b> One (1) official debtor only.</p>
+    <p><input type="text" id="cid" placeholder="Client ID" autocomplete="off"></p>
+    <p><input type="password" id="pw" placeholder="Secret password" autocomplete="off"></p>
+    <button id="go" class="pink">&#128273; Enter Portal</button>
+    <p id="err" role="alert"></p>
+    <p class="fine">Client ID: the title of my Instagram collage of you.<br>Password: the month and year it all started.</p>
+  </div>
+</section>
+
+<!-- Main Portal -->
+<main id="app">
+
+  <!-- VIP Card Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#128179; DEBTOR_CARD.BMP</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody" style="padding:10px">
+      <div class="bcard" id="vipCard">
+        <div class="row"><b>&#9733; KISS BANK VIP &#9733;</b><span class="stamp">OVERDUE</span></div>
+        <div class="chip"></div>
+        <div class="num">4143 &nbsp;1101 &nbsp;2026 &nbsp;1218</div>
+        <div class="bname" id="hisCard"></div>
+        <div class="bsmall">Account open since <span id="since"></span> &middot; <span id="days"></span> days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Summary Window -->
+  <div class="win" id="sumWin">
+    <div class="tbar">
+      <span class="tbar-title">&#128200; Account Summary (LIVE)</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <div class="row">
+        <p style="margin:0">Client: <b id="hisName"></b> &middot; Creditor: <b id="herName"></b></p>
+        <span class="live-tag"><span class="dot"></span>+INTEREST EVERY 10s</span>
+      </div>
+      <div class="bal">
+        <div><b id="k">0</b><span>kisses</span></div>
+        <div><b id="h">0</b><span>hugs</span></div>
+        <div><b id="c">0</b><span>cuddles</span></div>
+      </div>
+      <p class="fine">Balances grow automatically every 10 seconds. The Bank does not forgive debt.</p>
+
+      <!-- Interactive Bonus Tapper -->
+      <div class="boost-box">
+        <div>
+          <b>&#9889; Thinking of Fadwa?</b>
+          <div class="fine">Tap to add spontaneous affection tax!</div>
+        </div>
+        <button id="boostBtn" class="pink">&#128150; +1 Kiss &amp; Hug Tax</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interest Calculator Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#129518; Interest Calculator</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <p>Extra days apart: <b id="dv">0</b> days</p>
+      <input type="range" id="sl" min="0" max="120" value="0" aria-label="Extra days apart">
+      <p>Late fee: <b id="fee">0</b> extra kisses, <b id="fee2">0</b> extra hugs, plus 1 distance surcharge (Tripoli to D&uuml;sseldorf, ~2,000 km).</p>
+    </div>
+  </div>
+
+  <!-- Payment Options Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#128176; Payment Terminal</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <button data-m="Payment declined: digital kisses are not accepted. Please pay in person.">Pay by text</button>
+      <button data-m="Error: emoji hugs have no cash value. Please try a real hug.">Pay with emojis</button>
+      <button data-m="Extension request DENIED. The Bank has no mercy.">Request extension</button>
+      <button data-m="Debt cannot be transferred to anyone else. Nice try.">Transfer debt</button>
+      <button id="pay" class="cyber">&#10024; Pay in full</button>
+      <div id="msg" role="status"></div>
+      <div id="receipt">
+        <h3 style="margin:0 0 6px">*** OFFICIAL RECEIPT ***</h3>
+        <p id="rtxt"></p>
+        <p class="fine">Receipt no. <span id="rno"></span>. Status: <b>PAID, BUT DEBT IMMEDIATELY RE-OPENED</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scheduled Collection Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#9200; Scheduled Collection Countdown</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <p style="margin-top:0">Next in-person collection: <b id="nextTxt"></b></p>
+      <div id="cd"></div>
+    </div>
+  </div>
+
+  <!-- Notice History Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#128193; Notice History</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <div class="item"><div class="ic">&#128140;</div><div><b>Invoice no. 1</b><small>June 2026</small></div><span class="pill">UNPAID</span></div>
+      <div class="item"><div class="ic">&#128231;</div><div><b>Formal slideshow, sent by email</b><small>Aug/Sep 2026</small></div><span class="pill">UNPAID</span></div>
+      <div class="item"><div class="ic">&#128187;</div><div><b>Online portal (you are here)</b><small>Dec 2026</small></div><span class="pill now">ACTIVE</span></div>
+    </div>
+  </div>
+
+  <!-- Customer Support Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#128172; KISS-AOL Instant Support</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <div id="chat"><p><b>SupportBot98:</b> Hello! Ask about extra fees, working too late, no cappuccino, or your balance.</p></div>
+      <button data-q="Working too late fee?|OVERTIME PENALTY APPLIED! Working too late without Fadwa's permission adds +15 kisses and +10 hugs per late hour.">Working too late fee</button>
+      <button data-q="No cappuccino penalty?|CRITICAL VIOLATION! No making me cappuccino triggers a mandatory double-cuddle &amp; espresso-kiss fine immediately.">No cappuccino fee</button>
+      <button data-q="I want to reduce my debt.|Your call is important to us. Please hold. Hold music: no kisses, only debt.">Reduce debt</button>
+      <button data-q="I miss you.|Noted. Your balance has been increased as a result.">Say I miss you</button>
+      <button data-q="Slow replies / left on read?|DELAY SURCHARGE! Making Fadwa wait adds +5 forehead kisses and 1 long hug to your tab.">Slow replies fee</button>
+      <button data-q="Can I speak to a manager?|The manager is also owed kisses and has no authority here.">Speak to manager</button>
+    </div>
+  </div>
+
+  <!-- Guestbook / Saved Comments Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#128221; 90s Guestbook &amp; Saved Notes</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <p class="fine">Complaints, payment promises and love letters stay saved right here on the page and Fadwa will check them soon!</p>
+      <p><input type="text" id="cName" placeholder="Your name" autocomplete="off"></p>
+      <p><textarea id="cMsg" rows="4" placeholder="Write your comment or excuse here..."></textarea></p>
+      <button id="send" class="pink">&#128190; Save Comment</button>
+      <p id="cStatus" role="status" class="fine"></p>
+
+      <div class="saved-box">
+        <b>&#128204; Saved Comments on File:</b>
+        <div id="savedList" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms Window -->
+  <div class="win">
+    <div class="tbar">
+      <span class="tbar-title">&#128220; README.TXT &mdash; Terms &amp; Conditions</span>
+      <div class="wbtns"><span>_</span><span>&#9633;</span><span>X</span></div>
+    </div>
+    <div class="wbody">
+      <details>
+        <summary>Click to open Terms and Conditions</summary>
+        <p id="terms" style="margin-bottom:0"></p>
+      </details>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- Cute 90s Confirmation Pop-up -->
+<div id="readyModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mcard">
+    <div class="tbar">
+      <span class="tbar-title">&#9888;&#65039; CONFIRMATION.EXE</span>
+      <div class="wbtns"><span>?</span></div>
+    </div>
+    <div class="mbody">
+      <div class="m-emoji">&#129402;&#128151;</div>
+      <h3 id="mTitle">Are you ready to see how much you owe me?</h3>
+      <p id="mSub">Deep breaths. The numbers are quite serious.</p>
+      <div class="m-btns">
+        <button id="yesBtn" class="pink">Yes, show me!</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating 90s Desktop Buddy -->
+<div class="buddy" id="buddy">
+  <div class="buddy-head"><span>&#128126; KISS-BOT 98</span><span class="buddy-x" id="buddyX">x</span></div>
+  <div id="buddyTxt">Tip: Every 10 seconds your kiss debt grows!</div>
+</div>
+
+<!-- Win98 Taskbar -->
+<div class="taskbar">
+  <button class="start-btn" id="startBtn">&#128150; <b>Start</b></button>
+  <div class="tray" id="clock">12:00 PM</div>
+</div>
+
+<script>
+/* ===== EDIT THESE ===== */
+const CFG = {
+  hisName: "Hakeemii",
+  herName: "Fadwa",
+  clientId: "Hakeemii",
+  password: "january2026",
+  startDate: "2026-01-11",
+  nextVisit: "2026-12-18",
+  perDay: { kisses: 3, hugs: 1.5, cuddles: 0.5 },
+  /* How much each counter goes up every 10 seconds */
+  per10Sec: { kisses: 3, hugs: 2, cuddles: 1 },
+  terms: "By entering this portal the client agrees that his debt can never be fully paid, only increased with love. The Bank may collect kisses at any time, in any country. Distance does not cancel debt. Marriage does not cancel debt either. Extra fees apply for working too late, skipping cappuccino, and slow replies."
+};
+/* ====================== */
+const $ = id => document.getElementById(id);
+const start = new Date(CFG.startDate), next = new Date(CFG.nextVisit);
+const dayMs = 864e5;
+const daysSince = () => Math.max(1, Math.floor((Date.now() - start) / dayMs));
+
+let curK = 0, curH = 0, curC = 0;
+let growTimer = null;
+let sfxOn = true;
+
+/* 90s Chiptune Sound Synthesizer */
+let audioCtx = null;
+function beep(freq = 520, dur = 0.09, type = 'square', slide = 0) {
+  if (!sfxOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    if (slide) osc.frequency.exponentialRampToValueAtTime(slide, audioCtx.currentTime + dur);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+const sfxClick = () => beep(660, 0.06, 'square', 880);
+const sfxCoin  = () => { beep(987, 0.07, 'square'); setTimeout(() => beep(1318, 0.14, 'square'), 65); };
+const sfxError = () => { beep(200, 0.14, 'sawtooth', 140); };
+const sfxWin   = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.12, 'square'), i * 80));
+
+$('sndToggle').onclick = () => {
+  sfxOn = !sfxOn;
+  $('sndToggle').innerHTML = sfxOn ? '&#128266; 90s SFX: ON' : '&#128263; 90s SFX: OFF';
+  if (sfxOn) sfxClick();
+};
+
+/* Retro Visitor Counter */
+const vCount = (parseInt(localStorage.getItem('kh_hits') || '413', 10) + 1);
+localStorage.setItem('kh_hits', vCount);
+$('hits').textContent = 'VISITOR #' + String(vCount).padStart(4, '0');
+
+/* Taskbar Clock */
+function updateClock() {
+  $('clock').textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+updateClock(); setInterval(updateClock, 15000);
+
+/* 90s Cursor Sparkle Trail */
+let lastSpark = 0;
+document.addEventListener('pointermove', e => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const now = Date.now();
+  if (now - lastSpark < 75) return;
+  lastSpark = now;
+  const sp = document.createElement('span');
+  sp.className = 'spark';
+  sp.textContent = ['\u2728','\u2665','\u2605','\uD83D\uDC96'][Math.floor(Math.random() * 4)];
+  sp.style.left = e.clientX + 'px';
+  sp.style.top = e.clientY + 'px';
+  document.body.appendChild(sp);
+  setTimeout(() => sp.remove(), 750);
+});
+
+/* Floating 90s Buddy Messages */
+let buddyTimer = null;
+function sayBuddy(text) {
+  $('buddyTxt').textContent = text;
+  $('buddy').classList.add('show');
+  clearTimeout(buddyTimer);
+  buddyTimer = setTimeout(() => $('buddy').classList.remove('show'), 5500);
+}
+$('buddyX').onclick = () => $('buddy').classList.remove('show');
+$('startBtn').onclick = () => {
+  sfxClick();
+  sayBuddy("System Status: Hakeemii's debt is 100% unavoidable.");
+};
+
+function hearts(n) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const s = ['\u2665','\u2728','\uD83D\uDC8B','\uD83D\uDC96','\u2B50'];
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div'); e.className = 'pet';
+    e.textContent = s[Math.floor(Math.random() * s.length)];
+    e.style.left = Math.random() * 95 + 'vw';
+    e.style.animationDelay = Math.random() * 1.2 + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 5000);
+  }
+}
+
+$('go').onclick = login;
+['cid','pw'].forEach(i => $(i).addEventListener('keydown', e => { if (e.key === 'Enter') login(); }));
+
+const norm = v => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+function login() {
+  const ids = [CFG.clientId].map(norm);
+  const pws = [CFG.password, 'jan2026', 'january012026', '012026', '12026'].map(norm);
+  const idOk = !CFG.clientId || ids.includes(norm($('cid').value));
+  const pwOk = pws.includes(norm($('pw').value));
+  if (idOk && pwOk) {
+    sfxWin();
+    $('err').textContent = '';
+    openReadyPopup();
+  } else {
+    sfxError();
+    $('err').textContent = 'ACCESS DENIED! The Bank has logged this attempt.';
+  }
+}
+
+/* Cute Pop-up Logic */
+let noClicks = 0;
+const noPrompts = [
+  "Are you sure? Look how cute this button is...",
+  "Nice try! Running away only adds interest.",
+  "Wrong button, Hakeemii! Try the pink one.",
+  "Okay last chance before Yes takes over..."
+];
+
+function openReadyPopup() {
+  noClicks = 0;
+  const y = $('yesBtn'), n = $('noBtn');
+  y.className = 'pink';
+  y.style.padding = '';
+  y.style.fontSize = '';
+  y.textContent = 'Yes, show me!';
+  n.style.display = 'inline-block';
+  $('mSub').textContent = 'Deep breaths. The numbers are quite serious.';
+  $('readyModal').classList.add('show');
+}
+
+function enterPortal() {
+  sfxWin();
+  $('readyModal').classList.remove('show');
+  $('login').style.display = 'none';
+  $('app').style.display = 'block';
+  init();
+  hearts(25);
+  setTimeout(() => sayBuddy("Welcome Hakeemii! Watch your balance climb every 10 seconds..."), 1000);
+}
+
+$('yesBtn').onclick = enterPortal;
+
+$('noBtn').onclick = () => {
+  sfxClick();
+  noClicks++;
+  const y = $('yesBtn');
+  if (noClicks >= 5) {
+    $('noBtn').style.display = 'none';
+    y.classList.add('full');
+    y.textContent = 'YES, OPEN MY ACCOUNT \uD83D\uDC96';
+    setTimeout(enterPortal, 850);
+    return;
+  }
+  $('mSub').textContent = noPrompts[noClicks - 1] || noPrompts[noPrompts.length - 1];
+  const padY = 8 + noClicks * 9;
+  const padX = 16 + noClicks * 16;
+  const fontSz = 1 + noClicks * 0.22;
+  y.style.padding = `${padY}px ${padX}px`;
+  y.style.fontSize = `${fontSz}rem`;
+};
+
+function bumpNum(el, val) {
+  el.textContent = val.toLocaleString();
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 350);
+}
+
+function init() {
+  $('hisName').textContent = CFG.hisName;
+  $('hisCard').textContent = CFG.hisName.toUpperCase();
+  $('herName').textContent = CFG.herName;
+  $('since').textContent = start.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  $('terms').textContent = CFG.terms;
+  $('nextTxt').textContent = next.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const d = daysSince(), p = CFG.perDay;
+  $('days').textContent = d;
+  curK = Math.round(d * p.kisses);
+  curH = Math.round(d * p.hugs);
+  curC = Math.round(d * p.cuddles);
+  $('k').textContent = curK.toLocaleString();
+  $('h').textContent = curH.toLocaleString();
+  $('c').textContent = curC.toLocaleString();
+
+  if (growTimer) clearInterval(growTimer);
+  growTimer = setInterval(() => {
+    curK += CFG.per10Sec.kisses;
+    curH += CFG.per10Sec.hugs;
+    curC += CFG.per10Sec.cuddles;
+    bumpNum($('k'), curK);
+    bumpNum($('h'), curH);
+    bumpNum($('c'), curC);
+    sfxCoin();
+  }, 10000);
+
+  renderComments();
+  tick(); setInterval(tick, 1000);
+}
+
+/* Spontaneous Affection Tax Button */
+$('boostBtn').onclick = () => {
+  sfxCoin();
+  curK += 1; curH += 1;
+  bumpNum($('k'), curK);
+  bumpNum($('h'), curH);
+  const w = $('sumWin');
+  w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
+  hearts(8);
+  sayBuddy("Cha-ching! +1 kiss & +1 hug added to your tab.");
+};
+
+function tick() {
+  const diff = next - Date.now();
+  if (diff <= 0) { $('cd').textContent = 'COLLECTION DAY IS HERE!'; return; }
+  const dd = Math.floor(diff / dayMs), hh = Math.floor(diff % dayMs / 36e5),
+        mm = Math.floor(diff % 36e5 / 6e4), ss = Math.floor(diff % 6e4 / 1e3);
+  $('cd').textContent = `${dd}d ${hh}h ${mm}m ${ss}s`;
+}
+
+$('sl').oninput = e => {
+  const n = +e.target.value;
+  $('dv').textContent = n;
+  $('fee').textContent = Math.round(n * CFG.perDay.kisses * 1.5);
+  $('fee2').textContent = Math.round(n * CFG.perDay.hugs * 1.5);
+};
+
+function show(t) {
+  sfxError();
+  const m = $('msg'); m.textContent = t; m.style.display = 'block';
+  $('receipt').style.display = 'none';
+  sayBuddy("Nice try! Digital payments are strictly banned.");
+}
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => show(b.dataset.m));
+
+$('pay').onclick = () => {
+  sfxWin();
+  const rno = 'KH-' + Math.floor(100000 + Math.random() * 900000);
+  $('msg').style.display = 'none';
+  $('rtxt').textContent = `Thank you, ${CFG.hisName}. Your balance has been paid with one very long hug. Please repeat tomorrow.`;
+  $('rno').textContent = rno;
+  $('receipt').style.display = 'block';
+  hearts(25);
+  sayBuddy("Receipt printed! Don't forget to deliver in person.");
+};
+
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+  sfxClick();
+  const [q, a] = b.dataset.q.split('|'), c = $('chat');
+  const me = document.createElement('p'); me.className = 'me'; me.innerHTML = '<b>You:</b> ' + q; c.appendChild(me);
+  const bot = document.createElement('p'); bot.innerHTML = '<b>SupportBot98:</b> ' + a; c.appendChild(bot);
+  c.scrollTop = c.scrollHeight;
+  sayBuddy("Extra fees always apply!");
+});
+
+/* Saved Comments (No Email, Stays on Page) */
+const COMMENTS_KEY = 'kh_saved_comments_v1';
+function getComments() {
+  try {
+    return JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+function saveComments(list) {
+  try {
+    localStorage.setItem(COMMENTS_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+function escHtml(str) {
+  return str.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderComments() {
+  const list = getComments();
+  const box = $('savedList');
+  if (!list.length) {
+    box.innerHTML = '<p class="fine" style="margin:0">No saved comments yet.</p>';
+    return;
+  }
+  box.innerHTML = list.map(item => `
+    <div class="saved-item">
+      <div class="saved-meta"><b>${escHtml(item.name)}</b><span>${escHtml(item.time)}</span></div>
+      <div>${escHtml(item.msg)}</div>
+      <span class="saved-status">&#128140; ${CFG.herName} will check this soon!</span>
+    </div>
+  `).join('');
+}
+
+$('send').onclick = () => {
+  sfxClick();
+  const name = $('cName').value.trim() || CFG.hisName;
+  const msg = $('cMsg').value.trim();
+  const st = $('cStatus');
+  if (!msg) {
+    sfxError();
+    st.textContent = 'Please write a comment before saving.';
+    return;
+  }
+  const list = getComments();
+  list.unshift({
+    name,
+    msg,
+    time: new Date().toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})
+  });
+  saveComments(list);
+  renderComments();
+  $('cMsg').value = '';
+  st.textContent = `Saved! ${CFG.herName} will check it soon.`;
+  sfxWin();
+  hearts(15);
+  sayBuddy(`Comment saved! ${CFG.herName} will check it soon.`);
+};
+</script>
+</body>
+</html>
